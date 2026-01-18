@@ -1,0 +1,12 @@
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Kompilacja
+bin/
+obj/
+*.user
+*.suo
+
+# Pliki tymczasowe
+*.log

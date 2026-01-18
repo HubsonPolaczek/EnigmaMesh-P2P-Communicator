@@ -1,0 +1,81 @@
+﻿<Window x:Class="EnigmaMesh.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Enigma Mesh [P2P Encrypted]" Height="550" Width="800"
+        Background="#121212" Foreground="White">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1E1E1E" CornerRadius="10" Padding="15" Margin="0,0,15,0">
+            <StackPanel>
+                <TextBlock Text="🔌 STATUS SIECI" Foreground="#BB86FC" FontWeight="Bold" Margin="0,0,0,10"/>
+                
+                <TextBlock Text="Twój Port (Nasłuch):" Foreground="Gray" FontSize="12"/>
+                <TextBox x:Name="TxtMyPort" Text="5000" Background="#333" Foreground="White" BorderThickness="0" Padding="5" Margin="0,5,0,15"/>
+                <Button x:Name="BtnStartServer" Content="URUCHOM SERWER" Click="BtnStartServer_Click"
+                        Background="#03DAC6" Foreground="Black" FontWeight="Bold" BorderThickness="0" Padding="10" Cursor="Hand"/>
+
+                <Separator Background="#333" Margin="0,20"/>
+
+                <TextBlock Text="🔗 POŁĄCZ Z..." Foreground="#BB86FC" FontWeight="Bold" Margin="0,0,0,10"/>
+                
+                <TextBlock Text="IP Partnera:" Foreground="Gray" FontSize="12"/>
+                <TextBox x:Name="TxtTargetIP" Text="127.0.0.1" Background="#333" Foreground="White" BorderThickness="0" Padding="5" Margin="0,5,0,10"/>
+                
+                <TextBlock Text="Port Partnera:" Foreground="Gray" FontSize="12"/>
+                <TextBox x:Name="TxtTargetPort" Text="5001" Background="#333" Foreground="White" BorderThickness="0" Padding="5" Margin="0,5,0,15"/>
+                
+                <Button x:Name="BtnConnect" Content="POŁĄCZ SZYFROWANIE" Click="BtnConnect_Click"
+                        Background="#BB86FC" Foreground="Black" FontWeight="Bold" BorderThickness="0" Padding="10" Cursor="Hand"/>
+                
+                <TextBlock Text="Logi Systemowe:" Foreground="Gray" Margin="0,20,0,5" FontSize="12"/>
+                
+                <ScrollViewer x:Name="LogScroller" Height="100">
+                    <TextBlock x:Name="TxtLogs" Text="Gotowy." Foreground="#00FF00" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#1E1E1E" CornerRadius="10" Margin="0,0,0,15">
+                <ListBox x:Name="ChatList" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="14" Padding="10"/>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/> <ColumnDefinition Width="Auto"/> <ColumnDefinition Width="Auto"/> <ColumnDefinition Width="*"/>    <ColumnDefinition Width="Auto"/> </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <CheckBox x:Name="ChkStego" VerticalAlignment="Center" Margin="0,0,5,0" ToolTip="Ukryj tekst w obrazie">
+                        <TextBlock Text="👻" FontSize="16"/>
+                    </CheckBox>
+                </StackPanel>
+
+                <Button x:Name="BtnFile" Grid.Column="1" Content="📎" Click="BtnFile_Click"
+                        Background="#333" Foreground="White" BorderThickness="0" 
+                        Width="30" Height="30" Margin="0,0,5,0" Cursor="Hand"/>
+
+                <Button x:Name="BtnMic" Grid.Column="2" Content="🎙️" 
+                        PreviewMouseLeftButtonDown="BtnMic_Down" 
+                        PreviewMouseLeftButtonUp="BtnMic_Up"
+                        Background="#333" Foreground="White" BorderThickness="0" 
+                        Width="30" Height="30" Margin="0,0,5,0" Cursor="Hand" ToolTip="Przytrzymaj by mówić"/>
+
+                <TextBox x:Name="TxtMessage" Grid.Column="3" Background="#333" Foreground="White" BorderThickness="0" 
+                         Padding="10" FontSize="14" VerticalContentAlignment="Center" KeyDown="TxtMessage_KeyDown" Margin="0,0,5,0"/>
+                
+                <Button x:Name="BtnSend" Grid.Column="4" Content="🚀" Click="BtnSend_Click"
+                        Background="#CF6679" Foreground="White" FontWeight="Bold" BorderThickness="0" Width="50"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
